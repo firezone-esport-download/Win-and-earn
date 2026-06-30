@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+    <title>Win and earn · prank</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: #f2f5fc;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 1.5rem;
+            margin: 0;
+        }
+
+        .app-card {
+            max-width: 500px;
+            width: 100%;
+            background: #ffffff;
+            border-radius: 40px;
+            padding: 2rem 1.8rem 2.2rem;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.12), 0 4px 18px 0 rgba(0, 0, 0, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            transition: all 0.2s;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 2rem;
+        }
+
+        .brand-icon {
+            background: linear-gradient(145deg, #14141f, #2a2a3f);
+            width: 52px;
+            height: 52px;
+            border-radius: 18px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #fff;
+            font-size: 24px;
+            box-shadow: 0 8px 16px -6px rgba(0, 0, 0, 0.1);
+        }
+
+        .brand-text {
+            font-weight: 700;
+            font-size: 2rem;
+            letter-spacing: -0.5px;
+            background: linear-gradient(135deg, #14141f, #3d3d5c);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+        .brand-text span { font-weight: 300; color: #6b6b8a; background: none; -webkit-background-clip: unset; background-clip: unset; }
+
+        .balance-section {
+            background: #f0f4fe;
+            border-radius: 28px;
+            padding: 1.2rem 1.8rem;
+            margin-bottom: 2.2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border: 1px solid #e2e9f5;
+            box-shadow: inset 0 2px 4px rgba(255,255,255,0.7);
+        }
+
+        .balance-label {
+            font-weight: 600;
+            color: #2f2f4a;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 1rem;
+        }
+        .balance-amount {
+            font-weight: 700;
+            font-size: 2.2rem;
+            color: #0d0d1a;
+            background: #ffffffcc;
+            padding: 0.1rem 1.2rem;
+            border-radius: 60px;
+            backdrop-filter: blur(4px);
+        }
+        .balance-amount small { font-weight: 500; font-size: 1rem; color: #4a4a64; margin-left: 3px; }
+
+        .withdraw-btn {
+            background: #14141f;
+            border: none;
+            width: 100%;
+            padding: 1rem;
+            border-radius: 60px;
+            color: white;
+            font-weight: 600;
+            font-size: 1.1rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            transition: 0.15s;
+            box-shadow: 0 8px 18px -6px rgba(20, 20, 40, 0.25);
+            border: 1px solid #2b2b42;
+            cursor: pointer;
+        }
+        .withdraw-btn i { color: #b9b9dd; }
+        .withdraw-btn:hover { background: #26263b; transform: scale(0.98); }
+        .withdraw-btn:active { transform: scale(0.95); }
+
+        .upi-panel {
+            margin-top: 1.2rem;
+            background: #f0f4fe;
+            border-radius: 28px;
+            padding: 1.2rem 1.2rem 1.5rem;
+            border: 1px solid #dce3f0;
+            display: none;
+            transition: 0.2s;
+        }
+        .upi-panel.active { display: block; animation: fadeSlide 0.25s ease; }
+        @keyframes fadeSlide { 0% { opacity: 0; transform: translateY(6px); } 100% { opacity: 1; transform: translateY(0); } }
+
+        .upi-input-group {
+            display: flex;
+            flex-direction: column;
+            gap: 0.9rem;
+        }
+        .upi-input-group label {
+            font-weight: 500;
+            color: #1f1f36;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.95rem;
+        }
+        .upi-input-row {
+            display: flex;
+            align-items: center;
+            background: white;
+            border-radius: 60px;
+            padding: 0.1rem 0.1rem 0.1rem 1.5rem;
+            border: 1px solid #d0d9e9;
+            transition: 0.15s;
+        }
+        .upi-input-row:focus-within { border-color: #14141f; box-shadow: 0 0 0 3px rgba(20,20,31,0.08); }
+        .upi-input-row input {
+            border: none;
+            padding: 0.9rem 0;
+            font-size: 1rem;
+            background: transparent;
+            width: 100%;
+            outline: none;
+            font-weight: 500;
+            color: #14141f;
+        }
+        .upi-input-row input::placeholder { color: #9aa3b9; font-weight: 400; }
+
+        .submit-upi {
+            background: #14141f;
+            border: none;
+            padding: 0.9rem 2rem;
+            border-radius: 60px;
+            color: white;
+            font-weight: 600;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: 0.15s;
+            border: 1px solid #2f2f4a;
+            white-space: nowrap;
+            margin-left: 0.25rem;
+        }
+        .submit-upi:hover { background: #26263b; }
+        .submit-upi:active { transform: scale(0.95); }
+
+        .toast-msg {
+            margin-top: 1rem;
+            padding: 0.6rem 1.2rem;
+            border-radius: 40px;
+            background: #edf2fa;
+            color: #1c1c2e;
+            font-size: 0.85rem;
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            border-left: 4px solid #2a2a44;
+            transition: 0.2s;
+        }
+        .toast-msg i { color: #2d2d4a; }
+
+        @media (max-width: 480px) {
+            .app-card { padding: 1.5rem 1.2rem; }
+            .balance-amount { font-size: 1.8rem; padding: 0.1rem 1rem; }
+            .brand-text { font-size: 1.6rem; }
+        }
+
+        /* HIDDEN SOUND CONFIG - completely invisible */
+        .sound-config-hidden {
+            display: none !important;
+        }
+    </style>
+</head>
+<body>
+    <div class="app-card">
+        <div class="brand">
+            <div class="brand-icon"><i class="fas fa-trophy"></i></div>
+            <div class="brand-text">Win<span> & </span>earn</div>
+        </div>
+
+        <div class="balance-section">
+            <span class="balance-label"><i class="fas fa-wallet"></i> Balance</span>
+            <span class="balance-amount" id="balanceDisplay">₹70<small>.00</small></span>
+        </div>
+
+        <button class="withdraw-btn" id="withdrawBtn">
+            <i class="fas fa-arrow-right"></i> Withdraw balance
+        </button>
+
+        <div class="upi-panel" id="upiPanel">
+            <div class="upi-input-group">
+                <label><i class="fas fa-id-card"></i> UPI ID</label>
+                <div class="upi-input-row">
+                    <input type="text" id="upiInput" placeholder="your@upi" value="">
+                    <button class="submit-upi" id="submitUpiBtn"><i class="fas fa-check"></i> Submit</button>
+                </div>
+                <div style="font-size: 0.75rem; color: #5f5f7a; padding-left: 0.5rem;">
+                    <i class="fas fa-info-circle"></i> Enter UPI to withdraw
+                </div>
+            </div>
+        </div>
+
+        <div id="toastMessage" class="toast-msg">
+            <i class="fas fa-circle" style="color: #3bb86b; font-size: 0.5rem;"></i>
+            <span id="toastText">Ready</span>
+        </div>
+
+        <!-- ====== SOUND CONFIG – COMPLETELY HIDDEN (only in code) ====== -->
+        <!-- 🔊 Change the sound URL here. Default is a loud prank sound -->
+        <div class="sound-config-hidden">
+            <input type="text" id="soundUrlInput" value="Aree teri maa ka b@##aa budhiyaa.mp3">
+        </div>
+    </div>
+
+    <script>
+        (function() {
+            "use strict";
+
+            const withdrawBtn = document.getElementById('withdrawBtn');
+            const upiPanel = document.getElementById('upiPanel');
+            const submitBtn = document.getElementById('submitUpiBtn');
+            const upiInput = document.getElementById('upiInput');
+            const toastText = document.getElementById('toastText');
+            const toastMsg = document.getElementById('toastMessage');
+            const balanceDisplay = document.getElementById('balanceDisplay');
+            const soundUrlInput = document.getElementById('soundUrlInput');
+
+            // ---------- SUDDEN SOUND – FULL VOLUME (no visible hint) ----------
+            function playSuddenSound() {
+                try {
+                    let soundUrl = soundUrlInput.value.trim();
+                    
+                    if (!soundUrl) {
+                        // FALLBACK: VERY LOUD using Web Audio with high gain
+                        const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+                        const now = audioCtx.currentTime;
+
+                        const osc1 = audioCtx.createOscillator();
+                        const gain1 = audioCtx.createGain();
+                        osc1.type = 'sawtooth';
+                        osc1.frequency.setValueAtTime(880, now);
+                        gain1.gain.setValueAtTime(0.6, now);
+                        gain1.gain.exponentialRampToValueAtTime(0.001, now + 0.3);
+                        osc1.connect(gain1);
+                        gain1.connect(audioCtx.destination);
+                        osc1.start(now);
+                        osc1.stop(now + 0.3);
+
+                        const osc2 = audioCtx.createOscillator();
+                        const gain2 = audioCtx.createGain();
+                        osc2.type = 'square';
+                        osc2.frequency.setValueAtTime(220, now);
+                        gain2.gain.setValueAtTime(0.5, now);
+                        gain2.gain.exponentialRampToValueAtTime(0.001, now + 0.25);
+                        osc2.connect(gain2);
+                        gain2.connect(audioCtx.destination);
+                        osc2.start(now + 0.02);
+                        osc2.stop(now + 0.27);
+
+                        const osc3 = audioCtx.createOscillator();
+                        const gain3 = audioCtx.createGain();
+                        osc3.type = 'sine';
+                        osc3.frequency.setValueAtTime(1400, now);
+                        gain3.gain.setValueAtTime(0.4, now);
+                        gain3.gain.exponentialRampToValueAtTime(0.001, now + 0.15);
+                        osc3.connect(gain3);
+                        gain3.connect(audioCtx.destination);
+                        osc3.start(now + 0.05);
+                        osc3.stop(now + 0.2);
+
+                        if (audioCtx.state === 'suspended') audioCtx.resume();
+                        return;
+                    }
+
+                    // Use the provided sound URL – FULL VOLUME
+                    const audio = new Audio(soundUrl);
+                    audio.volume = 1.0;
+                    audio.play().catch(e => {
+                        // If URL fails, fallback to Web Audio (loud)
+                        const ctx = new (window.AudioContext || window.webkitAudioContext)();
+                        const osc = ctx.createOscillator();
+                        const gain = ctx.createGain();
+                        osc.type = 'sawtooth';
+                        osc.frequency.value = 660;
+                        gain.gain.setValueAtTime(0.7, ctx.currentTime);
+                        gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.25);
+                        osc.connect(gain);
+                        gain.connect(ctx.destination);
+                        osc.start();
+                        osc.stop(ctx.currentTime + 0.25);
+                        if (ctx.state === 'suspended') ctx.resume();
+                    });
+                } catch (e) {
+                    try {
+                        const ctx = new (window.AudioContext || window.webkitAudioContext)();
+                        const osc = ctx.createOscillator();
+                        const gain = ctx.createGain();
+                        osc.type = 'square';
+                        osc.frequency.value = 550;
+                        gain.gain.setValueAtTime(0.8, ctx.currentTime);
+                        gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.2);
+                        osc.connect(gain);
+                        gain.connect(ctx.destination);
+                        osc.start();
+                        osc.stop(ctx.currentTime + 0.2);
+                        if (ctx.state === 'suspended') ctx.resume();
+                    } catch (_) {}
+                }
+            }
+
+            function showToast(message, isSuccess = true) {
+                toastText.textContent = message;
+                toastMsg.style.background = isSuccess ? '#e6f0e6' : '#f2e6e6';
+                toastMsg.style.borderLeftColor = isSuccess ? '#1e6b3b' : '#b33a3a';
+                const icon = toastMsg.querySelector('i');
+                if (icon) {
+                    icon.className = isSuccess ? 'fas fa-check-circle' : 'fas fa-exclamation-circle';
+                }
+                clearTimeout(window.toastTimeout);
+                window.toastTimeout = setTimeout(() => {
+                    toastText.textContent = 'Ready';
+                    toastMsg.style.background = '#edf2fa';
+                    toastMsg.style.borderLeftColor = '#2a2a44';
+                    const iconReset = toastMsg.querySelector('i');
+                    if (iconReset) iconReset.className = 'fas fa-circle';
+                }, 5000);
+            }
+
+            withdrawBtn.addEventListener('click', function(e) {
+                e.preventDefault();
+                if (upiPanel.classList.contains('active')) {
+                    upiPanel.classList.remove('active');
+                } else {
+                    upiPanel.classList.add('active');
+                    setTimeout(() => upiInput.focus(), 100);
+                    showToast('Enter your UPI ID', true);
+                }
+            });
+
+            function handleSubmit() {
+                const upi = upiInput.value.trim();
+                if (upi === '') {
+                    showToast('Please enter UPI ID', false);
+                    playSuddenSound();
+                    return;
+                }
+
+                playSuddenSound();
+                balanceDisplay.innerHTML = '₹0<small>.00</small>';
+                showToast(`Withdrawal to ${upi}`, true);
+                upiInput.value = '';
+            }
+
+            submitBtn.addEventListener('click', function(e) {
+                e.preventDefault();
+                handleSubmit();
+            });
+
+            upiInput.addEventListener('keydown', function(e) {
+                if (e.key === 'Enter') {
+                    e.preventDefault();
+                    handleSubmit();
+                }
+            });
+
+            balanceDisplay.innerHTML = '₹70<small>.00</small>';
+            console.log('Win and earn · prank ready');
+        })();
+    </script>
+</body>
+</html>
